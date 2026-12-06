@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Peixes com nome e seus graus — Swimcraft</title>
+<meta content="index,follow" name="robots"/>
+<meta content="Como o Swimcraft classifica seus peixes com nome como Amigável, Raro, Épico ou Lendário, e onde você vê o grau." name="description"/>
+<meta content="Peixes com nome e seus graus — Swimcraft" property="og:title"/>
+<meta content="Como o Swimcraft classifica seus peixes com nome como Amigável, Raro, Épico ou Lendário, e onde você vê o grau." property="og:description"/>
+<meta content="https://swimcraft.harbledowndigital.com/social-card.jpg" property="og:image"/>
+<meta content="https://swimcraft.harbledowndigital.com/pt-br/namedfish" property="og:url"/>
+<meta content="article" property="og:type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<style>
+  /* Brand tokens — mirror the main site, privacy.html and terms.html */
+  :root{
+    --ink:#10150D; --deep:#1a1f14; --mid:#2a3420;
+    --brand-bone:#E6DCC6; --brand-olive:#4E6B30;
+    --accent:#8faa6b; --gold:#c9a84c; --gold-light:#f0d080;
+    --text:#e8f0e0; --muted:#8aa880;
+    --border:rgba(143,170,107,0.25); --card-bg:rgba(26,31,20,0.85);
+    --font-brand:'Alfa Slab One','Bitter',Georgia,serif;
+    --font-display:'Bitter',Georgia,serif;   /* was the high-contrast editorial serif — see SWIMCRAFT_BRAND.md §3. Named by description, not spelled: a comment that quotes what it records the removal of makes the grep proving the removal match the comment (rule 57). */
+    --font-ui:'Bitter',Georgia,serif;   /* was the humanist sans — one family across the whole site now; see SWIMCRAFT_BRAND.md §3 */
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--font-ui);background:var(--deep);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;}
+
+  .topbar{background:var(--ink);border-bottom:1px solid var(--border);padding:1.1rem 1.5rem;text-align:center;}
+  .topbar a{text-decoration:none;}
+  .wordmark{font-family:var(--font-brand);font-weight:400;font-size:1.7rem;line-height:1;letter-spacing:0.01em;}
+  .wordmark .swim{color:var(--brand-bone);}
+  .wordmark .craft{color:var(--brand-olive);}
+
+  main{max-width:820px;margin:0 auto;padding:3rem 1.5rem 2rem;}
+  h1{font-family:var(--font-display);font-weight:700;font-size:2.1rem;margin-bottom:0.4rem;color:var(--brand-bone);}
+  .meta{color:var(--muted);font-size:0.9rem;margin-bottom:0.4rem;}
+  .meta strong{color:var(--text);font-weight:700;}
+  .intro{color:var(--muted);font-size:0.95rem;margin:1.5rem 0 2rem;padding:1rem 1.25rem;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;}
+
+  h2{font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--brand-bone);margin:2.2rem 0 0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);}
+  h3{font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--accent);margin:1.3rem 0 0.4rem;}
+  p{margin-bottom:0.9rem;}
+  ul,ol{margin:0 0 1rem 1.3rem;}
+  li{margin-bottom:0.5rem;}
+  strong{color:var(--text);}
+  a{color:var(--gold-light);}
+  a:hover{color:var(--gold);}
+
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:0.9rem;}
+  th,td{text-align:left;padding:0.6rem 0.8rem;border:1px solid var(--border);vertical-align:top;}
+  th{background:var(--card-bg);color:var(--brand-bone);font-family:var(--font-ui);font-weight:700;}
+
+  .callout{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.35);border-radius:8px;padding:0.9rem 1.15rem;margin:1.2rem 0;font-size:0.92rem;}
+  .callout.warn{background:rgba(217,138,58,0.10);border-color:rgba(217,138,58,0.40);}
+
+  /* Guide-only additions, written in the same idiom as the tokens above */
+  .toc{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem 1rem 2.4rem;margin:0 0 2rem;}
+  .toc li{margin-bottom:0.3rem;font-size:0.92rem;}
+  .step{background:var(--card-bg);border:1px solid var(--border);border-left:3px solid var(--brand-olive);
+    border-radius:8px;padding:1rem 1.25rem;margin:1rem 0;}
+  .step h3{margin-top:0;}
+  .step .num{font-family:var(--font-display);font-weight:700;color:var(--gold);font-size:0.8rem;letter-spacing:0.12em;
+    text-transform:uppercase;display:block;margin-bottom:0.15rem;}
+  figure{margin:1.2rem 0;}
+  figure img{width:100%;border-radius:8px;border:1px solid var(--border);display:block;
+    cursor:pointer;transition:transform .2s,border-color .2s;}
+  figure img:hover{transform:scale(1.01);border-color:rgba(143,170,107,0.45);}
+  figcaption{font-size:0.82rem;color:var(--muted);margin-top:0.45rem;line-height:1.5;}
+  /* A pair sits side by side because the COMPARISON is the content — a good photo beside a
+     poor one, a quiet bar beside a frenzied one. Stacked on a narrow screen, where two
+     half-width images would be too small to tell apart, which defeats the point of pairing. */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin:1.2rem 0;}
+  .pair figure{margin:0;}
+  @media(max-width:640px){.pair{grid-template-columns:1fr;}}
+  figcaption{color:var(--muted);font-size:0.82rem;margin-top:0.45rem;text-align:center;}
+  .pass td:first-child{color:var(--brand-bone);font-weight:700;white-space:nowrap;}
+
+  /* ── MODAL ── */
+  #modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,10,6,0.94);
+    justify-content:center;align-items:center;padding:2rem;}
+  #modal.open{display:flex;}
+  #modal-img{max-width:90%;max-height:88%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,0.5);user-select:none;}
+  .modal-btn{position:absolute;background:rgba(16,21,13,0.6);border:1px solid var(--border);
+    color:var(--brand-bone);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    border-radius:50%;transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent;}
+  .modal-btn:hover{background:var(--brand-olive);border-color:var(--brand-olive);}
+  #modal-prev,#modal-next{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:1.9rem;line-height:1;padding-bottom:4px;}
+  #modal-prev{left:2%;}
+  #modal-next{right:2%;}
+  #modal-close{top:1.2rem;right:1.4rem;width:42px;height:42px;font-size:1.5rem;line-height:1;}
+  #modal-counter{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);
+    color:var(--muted);font-family:var(--font-ui);font-size:0.85rem;letter-spacing:0.05em;}
+  @media (max-width:600px){
+    #modal-prev,#modal-next{width:44px;height:44px;font-size:1.6rem;}
+    #modal-img{max-width:94%;max-height:80%;}
+  }
+  footer{text-align:center;padding:2rem 1.5rem;background:var(--ink);color:var(--muted);
+    font-size:0.8rem;border-top:1px solid var(--border);margin-top:2rem;}
+  footer .fw{font-family:var(--font-brand);color:var(--brand-bone);}
+  footer .fw .craft{color:var(--brand-olive);}
+  footer a{color:var(--muted);}
+  footer a:hover{color:var(--accent);}
+</style>
+<link href="https://swimcraft.harbledowndigital.com/pt-br/namedfish" rel="canonical"/><link href="https://swimcraft.harbledowndigital.com/namedfish" hreflang="en" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/de/namedfish" hreflang="de" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/fr/namedfish" hreflang="fr" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/es/namedfish" hreflang="es-ES" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/es-419/namedfish" hreflang="es-419" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/pt-br/namedfish" hreflang="pt-BR" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/it/namedfish" hreflang="it" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/nl/namedfish" hreflang="nl" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/da/namedfish" hreflang="da" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/no/namedfish" hreflang="nb" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/sv/namedfish" hreflang="sv" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/fi/namedfish" hreflang="fi" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/pl/namedfish" hreflang="pl" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/cs/namedfish" hreflang="cs" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/ru/namedfish" hreflang="ru" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/tr/namedfish" hreflang="tr" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/ja/namedfish" hreflang="ja" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/zh-cn/namedfish" hreflang="zh-Hans" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/zh-tw/namedfish" hreflang="zh-Hant" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/ko/namedfish" hreflang="ko" rel="alternate"/><link href="https://swimcraft.harbledowndigital.com/namedfish" hreflang="x-default" rel="alternate"/><style>
+.sc-lang{position:fixed;right:14px;bottom:14px;z-index:9999;font-family:'Bitter',Georgia,serif}
+.sc-lang summary{list-style:none;cursor:pointer;background:#10150D;color:#E6DCC6;border:1px solid #4E6B30;border-radius:999px;padding:8px 14px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.sc-lang summary::-webkit-details-marker{display:none}
+.sc-lang ul{position:absolute;right:0;bottom:46px;margin:0;padding:6px 0;list-style:none;background:#10150D;border:1px solid #4E6B30;border-radius:10px;max-height:60vh;overflow:auto;min-width:220px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.sc-lang li a{display:block;padding:7px 16px;color:#E6DCC6;text-decoration:none;font-size:14px}
+.sc-lang li a:hover,.sc-lang li a[aria-current]{background:#2A3420;color:#F0D080}
+.sc-suggest{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9998;background:#10150D;color:#E6DCC6;border:1px solid #C9A84C;border-radius:999px;padding:8px 10px 8px 16px;font-family:'Bitter',Georgia,serif;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.4);max-width:calc(100% - 200px)}
+.sc-suggest a{color:#F0D080;font-weight:700}
+.sc-suggest button{background:none;border:0;color:#8AA880;font-size:18px;cursor:pointer;line-height:1}
+@media (max-width:640px){.sc-lang summary{padding:7px 10px;font-size:16px;opacity:.92}.sc-lang .n{display:none}.sc-suggest{left:14px;right:auto;transform:none;max-width:calc(100% - 150px);font-size:13px}}
+:lang(ja) body,:lang(zh-Hans) body,:lang(zh-Hant) body,:lang(ko) body{word-break:normal;overflow-wrap:anywhere}
+</style></head>
+<body>
+<div class="topbar"><a href="/pt-br/"><span class="wordmark"><span class="swim">swim</span><span class="craft">craft</span></span></a></div>
+<main>
+<h1>Peixes com nome e seus graus</h1>
+<p class="meta"><strong>O que faz um peixe com nome ser Amigável e outro Lendário, e como saber qual você fisgou.</strong></p>
+<p class="meta">Última atualização: 6 de dezembro de 2026</p>
+<div class="intro">Todo pesqueiro tem peixes com nome. Alguns são os moradores amigáveis que todo mundo já tirou da água. Outros são os peixes que as pessoas perseguem por anos sem nunca ver. O jogo agora dá um grau a cada peixe com nome para você saber quem é quem, e esta página explica exatamente como esse grau é calculado.</div>
+<ol class="toc">
+<li><a href="#named">O que é um peixe com nome</a></li>
+<li><a href="#grades">Os quatro graus</a></li>
+<li><a href="#how">Como um grau é calculado</a></li>
+<li><a href="#examples">Alguns exemplos</a></li>
+<li><a href="#where">Onde você vê o grau</a></li>
+<li><a href="#ach">As conquistas de grau</a></li>
+<li><a href="#fair">Por que os graus são justos</a></li>
+</ol>
+<h2 id="named">1. O que é um peixe com nome</h2>
+<p>Um peixe com nome é um único peixe que o criador de um pesqueiro soltou com um nome e o peso que escolheu. Ela vive em um ou mais pontos, entre os peixes comuns. Quando você a tira da água, o cartão de captura mostra o nome e a foto dela, e a captura vai para o quadro <strong>Peixes com nome</strong>.</p>
+<h2 id="grades">2. Os quatro graus</h2>
+<figure>
+<img alt="As quatro moedas de grau: Amigável, Raro, Épico e Lendário" class="zoomable" loading="lazy" src="/gallery/nf-01-grades.webp"/>
+<figcaption>Da esquerda para a direita: Amigável, Raro, Épico e Lendário. Cada grau tem sua própria moeda e sua própria cor.</figcaption>
+</figure>
+<table class="pass">
+<tr><th>Grau</th><th>O que significa</th></tr>
+<tr><td style="color:#7FD08A">Amigável</td><td>Uma moradora conhecida. Ótima de pegar, e a maioria dos pescadores do ponto vai encontrá-la mais cedo ou mais tarde.</td></tr>
+<tr><td style="color:#8FC0F5">Raro</td><td>Um peixe de verdade. Grande para a espécie, num pesqueiro que faz você trabalhar, ou escondido num ponto movimentado.</td></tr>
+<tr><td style="color:#C7A9FF">Épico</td><td>Um peixe de que todo mundo fala. A maioria dos pescadores nunca vai ver um.</td></tr>
+<tr><td style="color:#FFD58A">Lendário</td><td>Perto do recorde da espécie, num pesqueiro exigente, num ponto cheio de outros bons peixes. A captura de uma vida.</td></tr>
+</table>
+<h2 id="how">3. Como um grau é calculado</h2>
+<p>O jogo soma pontos de três coisas. Ninguém escolhe o grau, nem mesmo o criador do pesqueiro.</p>
+<div class="step">
+<span class="num">Parte um</span><h3>O tamanho dela, comparado ao recorde</h3>
+<p>O peso dela como parte do recorde da espécie, no país onde fica o pesqueiro.</p>
+<table>
+<tr><th>Parte do recorde</th><th>Pontos</th></tr>
+<tr><td>Menos de 20%</td><td>0</td></tr>
+<tr><td>De 20% a 45%</td><td>1</td></tr>
+<tr><td>De 45% a 75%</td><td>2</td></tr>
+<tr><td>75% ou mais</td><td>3</td></tr>
+</table>
+</div>
+<div class="step">
+<span class="num">Parte dois</span><h3>Quão difícil é o pesqueiro</h3>
+<p>A dificuldade que o criador definiu para o pesqueiro.</p>
+<table>
+<tr><th>Dificuldade</th><th>Pontos</th></tr>
+<tr><td>Fácil</td><td>0</td></tr>
+<tr><td>Intermediário</td><td>1</td></tr>
+<tr><td>Difícil</td><td>2</td></tr>
+</table>
+</div>
+<div class="step">
+<span class="num">Parte três</span><h3>Quão movimentado é o ponto dela</h3>
+<p>Quantos outros peixes dividem o ponto onde ela foi pega. Só contam os peixes que pesam pelo menos um décimo dela, para que um ponto cheio de peixinhos não esconda um peixe grande.</p>
+<table>
+<tr><th>Peixes no ponto com pelo menos um décimo do peso dela</th><th>Pontos</th></tr>
+<tr><td>Menos de 100</td><td>0</td></tr>
+<tr><td>De 100 a 499</td><td>1</td></tr>
+<tr><td>500 ou mais</td><td>2</td></tr>
+</table>
+</div>
+<p>Some as três:</p>
+<table class="pass">
+<tr><th>Total de pontos</th><th>Grau</th></tr>
+<tr><td>De 0 a 2</td><td style="color:#7FD08A">Amigável</td></tr>
+<tr><td>3 ou 4</td><td style="color:#8FC0F5">Raro</td></tr>
+<tr><td>5</td><td style="color:#C7A9FF">Épico</td></tr>
+<tr><td>6 ou 7</td><td style="color:#FFD58A">Lendário</td></tr>
+</table>
+<div class="callout"><strong>Ou seja:</strong> num pesqueiro Fácil, o máximo que um peixe com nome pode ser é Épico. Lendário precisa de um pesqueiro Intermediário ou Difícil, e no Intermediário ela precisa ter 75% do recorde ou mais, num ponto com 500 ou mais peixes bons.</div>
+<h2 id="examples">4. Alguns exemplos</h2>
+<ul>
+<li><strong>Uma carpa com 30% do recorde, num pesqueiro Fácil, num ponto tranquilo:</strong> 1 + 0 + 0 = 1 ponto. <span style="color:#7FD08A">Amigável</span>.</li>
+<li><strong>Uma tenca com 60% do recorde, num pesqueiro Intermediário, num ponto com 200 peixes bons:</strong> 2 + 1 + 1 = 4 pontos. <span style="color:#8FC0F5">Raro</span>.</li>
+<li><strong>Um lúcio com 80% do recorde, num pesqueiro Difícil, num ponto tranquilo:</strong> 3 + 2 + 0 = 5 pontos. <span style="color:#C7A9FF">Épico</span>.</li>
+<li><strong>O mesmo lúcio num ponto com 150 peixes bons:</strong> 3 + 2 + 1 = 6 pontos. <span style="color:#FFD58A">Lendário</span>.</li>
+</ul>
+<p>O mesmo peixe pode viver em mais de um ponto, e o grau dela pode mudar de um ponto para outro. Depende do ponto em que você a pega.</p>
+<h2 id="where">5. Onde você vê o grau</h2>
+<p>Assim que você a tira da água, o cartão de captura mostra a moeda e o grau dela acima do peixe.</p>
+<figure style="max-width:360px;margin:1.2rem auto;">
+<img alt="Um peixe com nome Lendário no cartão de captura" class="zoomable" loading="lazy" src="/gallery/nf-02-landed.webp"/>
+<figcaption>Uma carpa comum Lendária, recém-capturada. A moeda e a palavra ficam acima do peixe.</figcaption>
+</figure>
+<p>Nos quadros de recordes, cada cartão de peixe com nome traz a moeda no alto, com o nome e o peso dela embaixo. O quadro de um pesqueiro mostra primeiro seus <strong>Peixes com nome</strong> e depois seus <strong>Recordes do pesqueiro</strong>.</p>
+<figure>
+<img alt="O quadro Peixes com nome, com uma moeda em cada cartão" class="zoomable" loading="lazy" src="/gallery/nf-03-board.webp"/>
+<figcaption>O quadro Peixes com nome. A cor da moeda mostra o grau num relance.</figcaption>
+</figure>
+<div class="pair">
+<figure>
+<img alt="Um cartão de peixe com nome aberto, mostrando o grau" class="zoomable" loading="lazy" src="/gallery/nf-04-card.webp"/>
+<figcaption>Clique em qualquer cartão para abri-lo: o grau fica no alto, com o pesqueiro, o ponto e a data embaixo.</figcaption>
+</figure>
+<figure>
+<img alt="O quadro de um pesqueiro, com os peixes com nome primeiro" class="zoomable" loading="lazy" src="/gallery/nf-05-venue.webp"/>
+<figcaption>O quadro próprio de um pesqueiro: os peixes com nome vêm primeiro.</figcaption>
+</figure>
+</div>
+<h2 id="ach">6. As conquistas de grau</h2>
+<p>Quatro conquistas acompanham os graus, no jogo e na Steam:</p>
+<table class="pass">
+<tr><th>Conquista</th><th>Como conseguir</th></tr>
+<tr><td>Achado Raro</td><td>Pesque um peixe nomeado de grau Raro ou superior.</td></tr>
+<tr><td>Captura Épica</td><td>Pesque um peixe nomeado de grau Épico ou superior.</td></tr>
+<tr><td>Coisa de Lenda</td><td>Pesque um peixe nomeado Lendário.</td></tr>
+<tr><td>Grand Slam</td><td>Pesque um peixe nomeado de cada grau: Amigável, Raro, Épico e Lendário.</td></tr>
+</table>
+<p>Elas contam para Pescador lendário. Se você já tem Pescador lendário, continua com ela. Peixes com nome que você pegou antes da chegada dos graus também contam: cada um foi classificado pelo ponto de onde veio.</p>
+<h2 id="fair">7. Por que os graus são justos</h2>
+<ul>
+<li><strong>O jogo faz a conta.</strong> Ninguém pode definir um grau na mão, nem mesmo o criador do pesqueiro.</li>
+<li><strong>Uma captura mantém o grau.</strong> O grau é fixado quando o peixe sai da água. Se o pesqueiro mudar depois, sua captura mantém o grau. Só as capturas futuras sentem a mudança.</li>
+<li><strong>Cada ponto é classificado separadamente.</strong> Um criador não pode esvaziar um ponto para deixá-la fácil de pegar e ainda mantê-la Lendária, porque um ponto tranquilo vale menos pontos.</li>
+<li><strong>Peixes pequenos não contam.</strong> Só peixes com pelo menos um décimo do peso dela deixam um ponto movimentado, então encher um ponto de peixinhos não adianta nada.</li>
+<li><strong>Criadores são classificados como todo mundo.</strong> Se você construiu o pesqueiro, suas capturas nele são classificadas pela mesma regra.</li>
+</ul>
+<div class="callout"><strong>Vai construir um pesqueiro?</strong> O <a href="/pt-br/venuecreators#stock">guia do criador de pesqueiros</a> explica como soltar um peixe com nome e qual será o grau dela.</div>
+<p style="margin-top:2rem;color:var(--muted);font-size:0.9rem;">Dúvidas? <a href="mailto:info@harbledowndigital.com">info@harbledowndigital.com</a>.</p>
+</main>
+<footer>© 2026 <span class="fw">swim<span class="craft">craft</span></span> · Harbledown Digital ·
+  <a href="/pt-br/">Início</a> · <a href="/pt-br/swim-confidence">Guia de confiança SWIM</a> · <a href="/terms">Termos de Uso</a> · <a href="/privacy">Privacidade</a></footer>
+<!-- Lightbox gallery -->
+<div aria-hidden="true" id="modal">
+<button aria-label="Fechar (Esc)" class="modal-btn" id="modal-close">×</button>
+<button aria-label="Anterior" class="modal-btn" id="modal-prev">‹</button>
+<img alt="" id="modal-img"/>
+<button aria-label="Próxima" class="modal-btn" id="modal-next">›</button>
+<div id="modal-counter"></div>
+</div>
+<script>
+  (function () {
+    const modal    = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const counter  = document.getElementById('modal-counter');
+    const shots    = Array.from(document.querySelectorAll('.zoomable'));
+    let index = 0;
+
+    function render() {
+      const img = shots[index];
+      modalImg.src = img.src;
+      modalImg.alt = img.alt || '';
+      counter.textContent = (index + 1) + ' / ' + shots.length;
+    }
+    function open(i) {
+      index = i;
+      render();
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    function step(dir) {
+      index = (index + dir + shots.length) % shots.length;  // wraps around
+      render();
+    }
+
+    shots.forEach((img, i) => img.addEventListener('click', () => open(i)));
+    document.getElementById('modal-prev').addEventListener('click',  e => { e.stopPropagation(); step(-1); });
+    document.getElementById('modal-next').addEventListener('click',  e => { e.stopPropagation(); step(1);  });
+    document.getElementById('modal-close').addEventListener('click', e => { e.stopPropagation(); close();  });
+    modalImg.addEventListener('click', e => e.stopPropagation());  // clicking the photo doesn't close
+    modal.addEventListener('click', close);                       // clicking the backdrop closes
+
+    document.addEventListener('keydown', e => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'ArrowRight')      step(1);
+      else if (e.key === 'ArrowLeft')  step(-1);
+      else if (e.key === 'Escape')     close();
+    });
+
+    // swipe left/right on touch devices
+    let startX = null;
+    modal.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, {passive:true});
+    modal.addEventListener('touchend', e => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
+      startX = null;
+    }, {passive:true});
+  })();
+</script>
+<details class="sc-lang" data-noi18n=""><summary aria-label="Language">🌐<span class="n"> Português (Brasil)</span></summary><ul><li><a href="/namedfish" hreflang="en" lang="en">English</a></li><li><a href="/de/namedfish" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/namedfish" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/namedfish" hreflang="es-ES" lang="es-ES">Español (España)</a></li><li><a href="/es-419/namedfish" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a></li><li><a aria-current="true" href="/pt-br/namedfish" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/it/namedfish" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/namedfish" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/namedfish" hreflang="da" lang="da">Dansk</a></li><li><a href="/no/namedfish" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/sv/namedfish" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/fi/namedfish" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/namedfish" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/namedfish" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/ru/namedfish" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/namedfish" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/namedfish" hreflang="ja" lang="ja">日本語</a></li><li><a href="/zh-cn/namedfish" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/zh-tw/namedfish" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/ko/namedfish" hreflang="ko" lang="ko">한국어</a></li></ul></details><script>(function(){try{var L=[{"c": "de", "hl": "de", "n": "Deutsch", "u": "/de/namedfish"}, {"c": "fr", "hl": "fr", "n": "Français", "u": "/fr/namedfish"}, {"c": "es", "hl": "es-es", "n": "Español (España)", "u": "/es/namedfish"}, {"c": "es-419", "hl": "es-419", "n": "Español (Latinoamérica)", "u": "/es-419/namedfish"}, {"c": "pt-br", "hl": "pt-br", "n": "Português (Brasil)", "u": "/pt-br/namedfish"}, {"c": "it", "hl": "it", "n": "Italiano", "u": "/it/namedfish"}, {"c": "nl", "hl": "nl", "n": "Nederlands", "u": "/nl/namedfish"}, {"c": "da", "hl": "da", "n": "Dansk", "u": "/da/namedfish"}, {"c": "no", "hl": "nb", "n": "Norsk", "u": "/no/namedfish"}, {"c": "sv", "hl": "sv", "n": "Svenska", "u": "/sv/namedfish"}, {"c": "fi", "hl": "fi", "n": "Suomi", "u": "/fi/namedfish"}, {"c": "pl", "hl": "pl", "n": "Polski", "u": "/pl/namedfish"}, {"c": "cs", "hl": "cs", "n": "Čeština", "u": "/cs/namedfish"}, {"c": "ru", "hl": "ru", "n": "Русский", "u": "/ru/namedfish"}, {"c": "tr", "hl": "tr", "n": "Türkçe", "u": "/tr/namedfish"}, {"c": "ja", "hl": "ja", "n": "日本語", "u": "/ja/namedfish"}, {"c": "zh-cn", "hl": "zh-hans", "n": "简体中文", "u": "/zh-cn/namedfish"}, {"c": "zh-tw", "hl": "zh-hant", "n": "繁體中文", "u": "/zh-tw/namedfish"}, {"c": "ko", "hl": "ko", "n": "한국어", "u": "/ko/namedfish"}, {"c": "", "hl": "en", "n": "English", "u": "/namedfish"}],P={"": "Read this page in {lang}", "de": "Diese Seite auf {lang} lesen", "fr": "Lire cette page en {lang}", "es": "Leer esta página en {lang}", "es-419": "Leer esta página en {lang}", "pt-br": "Ler esta página em {lang}", "it": "Leggi questa pagina in {lang}", "nl": "Deze pagina lezen in het {lang}", "da": "Læs denne side på {lang}", "no": "Les denne siden på {lang}", "sv": "Läs den här sidan på {lang}", "fi": "Lue tämä sivu kielellä {lang}", "pl": "Przeczytaj tę stronę: {lang}", "cs": "Přečíst tuto stránku: {lang}", "ru": "Читать эту страницу: {lang}", "tr": "Bu sayfayı oku: {lang}", "ja": "このページを{lang}で読む", "zh-cn": "用{lang}阅读本页", "zh-tw": "以{lang}閱讀本頁", "ko": "이 페이지를 {lang}로 읽기"},cur=(document.documentElement.lang||'en').toLowerCase();if(localStorage.getItem('sc.lang.dismiss'))return;var want=(navigator.languages||[navigator.language||'en']).map(function(x){return x.toLowerCase()});function pick(w){var b=w.split('-')[0];var m=L.filter(function(l){return l.hl===w})[0];if(m)return m;if(w==='es-es')return L.filter(function(l){return l.c==='es'})[0];if(b==='es')return L.filter(function(l){return l.c==='es-419'})[0];if(b==='pt')return L.filter(function(l){return l.c==='pt-br'})[0];if(w==='zh-tw'||w==='zh-hk'||w==='zh-hant'||w==='zh-mo')return L.filter(function(l){return l.c==='zh-tw'})[0];if(b==='zh')return L.filter(function(l){return l.c==='zh-cn'})[0];if(b==='nb'||b==='nn'||b==='no')return L.filter(function(l){return l.c==='no'})[0];return L.filter(function(l){return l.hl.split('-')[0]===b})[0]}var t=pick(want[0]);if(!t||t.hl===cur||t.hl.split('-')[0]===cur.split('-')[0]&&t.hl===cur)return;if(t.hl===cur)return;var d=document.createElement('div');d.className='sc-suggest';d.setAttribute('lang',t.hl);var a=document.createElement('a');a.href=t.u;a.textContent=(P[t.c]||P['']).replace('{lang}',t.n);a.addEventListener('click',function(){localStorage.setItem('sc.lang.dismiss','1')});var x=document.createElement('button');x.setAttribute('aria-label','Close');x.textContent='\u00d7';x.addEventListener('click',function(){localStorage.setItem('sc.lang.dismiss','1');d.remove()});d.appendChild(a);d.appendChild(x);document.body.appendChild(d)}catch(e){}})();</script></body>
+</html>
